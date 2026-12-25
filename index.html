@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=c6f1bb9c-1213-482b-a82e-3ad7860b831f
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joyeux Noël 🎄</title>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: Georgia, serif;
+    background: linear-gradient(160deg, #0b3d2e, #14532d 55%, #7f1d1d);
+    color: #fff; overflow: hidden; padding: 20px; padding-bottom: 70px;
+  }
+  .card {
+    position: relative; z-index: 2; width: 100%; max-width: 440px; text-align: center;
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 24px; padding: 32px 24px; backdrop-filter: blur(6px);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+  }
+  .audio-box { margin-top: 15px; text-align: center; z-index: 2; }
+  .audio-box audio { width: 250px; height: 35px; }
+  footer{
+    position: fixed; bottom: 0; left: 0; width: 100%;
+    background-color: darkred; color: white; text-align: center; padding: 12px; z-index: 3;
+  }
+  h1 { font-size: 1.8rem; margin-bottom: 8px; }
+  .sub { opacity: .85; margin-bottom: 22px; }
+  input {
+    width: 100%; padding: 14px 16px; font-size: 1.05rem; border: none;
+    border-radius: 12px; text-align: center; outline: none; margin-bottom: 16px;
+  }
+  button {
+    font-size: 1.15rem; padding: 14px 28px; border: none; border-radius: 999px;
+    background: #facc15; color: #7f1d1d; font-weight: bold; cursor: pointer; transition: transform .15s;
+  }
+  button:hover { transform: scale(1.06); }
+  .gift { font-size: 3rem; display: block; margin-bottom: 6px; animation: bounce 1.6s infinite; }
+  #message { display: none; animation: pop .7s ease; }
+  #message h2 { font-size: 1.6rem; color: #facc15; margin-bottom: 14px; }
+  #message p { line-height: 1.6; margin-bottom: 14px; }
+  .sign { font-style: italic; color: #fde68a; }
+  .error { color: #fecaca; min-height: 1.2em; margin-bottom: 8px; font-size: .95rem; }
+  .flake { position: fixed; top: -30px; color: #fff; opacity: .8; pointer-events: none; animation: fall linear forwards; z-index: 1; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+  @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  @keyframes pop { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: scale(1); } }
+
+</style>
+</head>
+<body>
+
+  <div class="card">
+    <div id="form">
+      <h1>🎄 Un cadeau pour toi 🎄</h1>
+      <p class="sub">Écris ton prénom puis ouvre ton cadeau</p>
+      <input id="nom" type="text" placeholder="Ton prénom" maxlength="30" autocomplete="off">
+      <div class="error" id="erreur"></div>
+      <button onclick="ouvrir()">Cadeau 🎁</button>
+    </div>
+
+    <div id="message">
+      <span class="gift">🎅</span>
+      <h2 id="titre"></h2>
+      <p>Que cette fête de Noël t'apporte joie, santé, amour et bonheur, entouré(e) de tous ceux que tu aimes. 🎁✨</p>
+      <p>Que l'année qui arrive soit remplie de belles surprises et de réussite ! 🌟</p>
+      <p class="sign">Avec toute mon amitié,<br>Ton Ami Edmond 🤝.</p>
+      <br>
+      <button onclick="recommencer()">Recommencer</button>
+    </div>
+  </div>
+
+  <div class="audio-box">
+    <audio autoplay loop controls>
+        <source src="noel.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <footer>
+    <p>© 2026 Merry Christmas - Tous droits réservés. Réalisé par Angels</p>
+  </footer>
+
+<script>
+  function neige() {
+    const f = document.createElement('div');
+    f.className = 'flake';
+    f.textContent = Math.random() > 0.3 ? '❄' : '✦';
+    f.style.left = Math.random() * 100 + 'vw';
+    f.style.fontSize = (10 + Math.random() * 20) + 'px';
+    f.style.animationDuration = (4 + Math.random() * 5) + 's';
+    document.body.appendChild(f);
+    setTimeout(() => f.remove(), 9500);
+  }
+  setInterval(neige, 250);
+  function ouvrir() {
+    const nom = document.getElementById('nom').value.trim();
+    if (!nom) {
+      document.getElementById('erreur').textContent = "Entre d'abord ton prénom 😉";
+      return;
+    }
+    const safe = nom.charAt(0).toUpperCase() + nom.slice(1);
+    document.getElementById('titre').textContent = '🎉 Joyeux Noël, ' + safe + ' ! 🎉';
+    document.getElementById('form').style.display = 'none';
+    document.getElementById('message').style.display = 'block';
+    for (let i = 0; i < 40; i++) setTimeout(neige, i * 40);
+  }
+  function recommencer() {
+    document.getElementById('message').style.display = 'none';
+    document.getElementById('form').style.display = 'block';
+    document.getElementById('nom').value = '';
+    document.getElementById('erreur').textContent = '';
+  }
+  document.getElementById('nom').addEventListener('keydown', e => {
+    if (e.key === 'Enter') ouvrir();
+  });
+</script>
+</body>
+</html><script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="c6f1bb9c-1213-482b-a82e-3ad7860b831f" data-app-host="app.netlify.com" data-account-tier="free"></script>
